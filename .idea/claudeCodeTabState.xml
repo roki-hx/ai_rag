@@ -12,6 +12,10 @@
               <option name="cwd" value="D:\PycharmProjects\ai_rag" />
               <option name="model" value="claude-sonnet-5[1m]" />
               <option name="permissionMode" value="default" />
+              <option name="claudeSupplierId" value="__local_settings_json__" />
+              <option name="codexSupplierId" value="__session_supplier_unavailable__" />
+              <option name="ompApprovalMode" value="" />
+              <option name="reviewTargetId" value="c57b15fa-fdc0-4e34-b69e-d68a3a7fd9d5" />
             </TabSessionState>
           </value>
         </entry>
@@ -24,6 +28,10 @@
               <option name="cwd" value="D:\PycharmProjects\ai_rag" />
               <option name="model" value="claude-sonnet-5[1m]" />
               <option name="permissionMode" value="default" />
+              <option name="claudeSupplierId" value="__local_settings_json__" />
+              <option name="codexSupplierId" value="__session_supplier_unavailable__" />
+              <option name="ompApprovalMode" value="" />
+              <option name="reviewTargetId" value="88e0aada-d89a-4b37-a0a5-a893783fbe48" />
             </TabSessionState>
           </value>
         </entry>

@@ -6,5 +6,5 @@ load_dotenv(
     override=True
 )
 #111111
-print(os.environ.get("BGE_M3_PATH"))
+print(os.environ.get("MINERU_API_TOKEN"))
 # load_dotenv(override=True) → 输出 dotenv_val（.env覆盖系统）

@@ -21,7 +21,7 @@ def validate_pdf_paths(state)-> tuple[Path,Path]:
     local_dir: str  # 文件夹地址  (pdf -> md  -> 输出的文件夹地址)
     local_file_path: str  # 传入文件地址 不确定md pdf
     """
-    pdf_path = state["pdf_path"]
+    pdf_path = state["local_file_path"]
     local_dir = state["local_dir"]
     # print(f"==========pdf_path:{pdf_path}")
     #校验PDF文件路径与输出目录，确保文件存在、目录可用并自动补全目录
@@ -31,7 +31,7 @@ def validate_pdf_paths(state)-> tuple[Path,Path]:
 
     # 输出目录为空时，使用项目根目录下的output作为默认目录，并回写到状态中
     if not local_dir:
-        logger.error("文件夹不存在，下载到默认路径")
+        logger.warning("文件夹不存在，下载到默认路径")
         local_dir = PROJECT_ROOT / "output"
         state["local_dir"] = local_dir
 

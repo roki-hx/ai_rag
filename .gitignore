@@ -165,4 +165,4 @@ cython_debug/
 doc/
 output/
 source/
-logs/
+logs/!/notes/

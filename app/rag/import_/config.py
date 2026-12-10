@@ -13,4 +13,4 @@ MINERU_DOWNLOAD_TIMEOUT_SECONDS = 30
 
 
 
-SUPPORTED_IMAGE_EXTENSIONS = {".jpg",".jpeg",".png",".gif"}
+SUPPORTED_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp"}

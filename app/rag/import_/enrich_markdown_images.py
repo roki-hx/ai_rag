@@ -1,12 +1,15 @@
 from pathlib import Path
-from typing import re
+import re
 
+from app.infra.config.providers import infra_config
+from app.infra.llm import llm_provider
 from app.process.import_.agent.state import ImportGraphState
 from app.rag.import_.config import SUPPORTED_IMAGE_EXTENSIONS
+from app.shared.runtime.load_prompt import load_prompt
 from app.shared.runtime.logger import logger, step_log
 
 @step_log("validate_and_data")
-def validate_and_data(state:ImportGraphState):
+def validate_and_data(state:ImportGraphState)->tuple[Path,Path,str]:
 
     md_path = state.get("md_path")
     # 1.非空校验
@@ -72,9 +75,24 @@ def scan_images(md_content: str, images_path_obj: Path) -> list[tuple[str, str, 
         # 6. 把有效信息加入结果列表
         # 格式：(图片名, 图片完整路径, (上文, 下文))
         image_context_list.append((image_name, str(image_file), (pre_context, pos_context)))
-
+        logger.info(f"所有图片已处理完成，数量：{len(image_context_list)}")
     # 返回所有真正被使用的图片信息
     return image_context_list
+
+@step_log("summarize_images")
+def summarize_images(image_context_list, stem)->dict[str,str]:
+    summary_dict:dict[str,str] = {}
+    # 1. 通过 `llm_provider.vision_chat()` 获取视觉模型客户端
+    vl_model = llm_provider.vision_chat()
+    # 2. 对每张图片先调用 `apply_api_rate_limit()` 控制访问频率
+    for image_context_list,image_file_path,image_content in image_context_list:
+        image_prompt = load_prompt("image_summary",root_folder = stem,image_content=image_content)
+    # 3. 调用 `load_prompt()` 渲染图片摘要提示词
+    # 4. 把图片字节转成 Base64 字符串
+    # 5. 构造 `HumanMessage` 多模态消息
+    # 6. 调用模型生成图片摘要
+    # 7. 返回 `{图片名: 图片摘要}` 字典
+    return  summary_dict
 
 
 @step_log("enrich_markdown_images")
@@ -89,8 +107,13 @@ def enrich_markdown_images(state: ImportGraphState) -> ImportGraphState:
     #1.获取参数校验
     md_path_obj,md_images_dir_path_obj,md_content = validate_and_data(state)
     #2.是否有图片
-    if (not md_images_dir_path_obj.is_dir()) or len(list[md_images_dir_path_obj.iterdir()]) :
+    if (not md_images_dir_path_obj.is_dir()) or len(list(md_images_dir_path_obj.iterdir())) :
         logger.warning("图片文件夹为空或者没有图片,无需后续处理!")
         return state
+
+    image_context_list = scan_images(md_content, md_path_obj)
+    #
+    image_summaries_dict:dict[str,str] = summarize_images(image_context_list, md_path_obj.stem)
+
 
     return state

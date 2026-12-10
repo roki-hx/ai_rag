@@ -1,12 +1,14 @@
 import json
-
+import os
 from app.process.import_.agent.main_graph import import_app
 from app.process.import_.agent.state import create_default_state
 from app.shared.runtime.logger import logger
+from app.shared.utils.path_util import PROJECT_ROOT
 
 logger.info("===== 开始测试 =====")
 
-initial_state = create_default_state(local_file_path="万用表RS-12的使用.pdf")
+local_file_path = os.path.join(PROJECT_ROOT, "doc", "hl3070使用说明书.pdf")
+initial_state = create_default_state(local_file_path=local_file_path)
 final_state = None
 
 for event in import_app.stream(initial_state):

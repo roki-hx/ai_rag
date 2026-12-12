@@ -21,7 +21,7 @@ def validate_pdf_paths(state)-> tuple[Path,Path]:
     local_dir: str  # 文件夹地址  (pdf -> md  -> 输出的文件夹地址)
     local_file_path: str  # 传入文件地址 不确定md pdf
     """
-    pdf_path = state["local_file_path"]
+    pdf_path = state["pdf_path"]
     local_dir = state["local_dir"]
     # print(f"==========pdf_path:{pdf_path}")
     #校验PDF文件路径与输出目录，确保文件存在、目录可用并自动补全目录

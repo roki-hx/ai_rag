@@ -21,15 +21,13 @@ class LLMProvider:
         """
         return get_llm_client(model=model, json_mode=json_mode)
 
-    def vision_chat(self,vl_name) -> ChatOpenAI:
+    def vision_chat(self) -> ChatOpenAI:
         """
         获取视觉模型客户端。
 
         Returns:
             ChatOpenAI: 面向图片理解场景的视觉模型客户端。
         """
-        if not vl_name:
-            return get_llm_client(model=vl_name)
         return get_llm_client(model=infra_config.llm.lv_model)
 
     def embedding_model(self):

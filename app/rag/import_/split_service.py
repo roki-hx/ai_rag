@@ -37,11 +37,11 @@ def split_content_by_title(md_content, file_title):
     :param md_content:
     :param file_title:
     """
-    #ToDo 方案1：不考虑代码、孤儿行、父子标题，只考虑单独标题，
-    #ToDo 思路：根据换行符\n 一行一行进行切割，判断是否是标题，是内容则记录当前行，是标题则结算。
-    #ToDo 方案2：考虑父子标题
+    #方案1：不考虑代码、孤儿行、父子标题，只考虑单独标题，
+        #思路：根据换行符\n 一行一行进行切割，判断是否是标题，是内容则记录当前行，是标题则结算。
+    #方案2：考虑父子标题
         # #xx ##xxxx ###xxxxx 标题累加  碰到第二个标题就合并
-    #ToDo 方案3：考虑代码块
+    #方案3：考虑代码块
         #设置一个是否代码块的状态 默认：False ->~~~ Ture -> ~~~False
     #ToDo 方案4：考虑孤儿数据
     chunks:list[dict[str,Any]] = []
@@ -70,7 +70,6 @@ def split_content_by_title(md_content, file_title):
                         "title":current_title,
                         "content":"\n".join(current_title_lines),
                         "file_title": file_title
-
                     }
                 )
             #连续标题

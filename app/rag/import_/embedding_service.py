@@ -1,4 +1,32 @@
+from typing import Any
+
 from app.process.import_.agent.state import ImportGraphState
+from app.rag.import_.config import EMBEDDING_BATCH_SIZE
+from app.shared.model.embedding_utils import EmbeddingClient
+from app.shared.runtime.logger import logger
+from app.infra.llm import llm_provider
+
+# @step_log("validate_chunks_and_title")
+def validate_chunks_and_title(state: ImportGraphState) -> tuple[list[dict[str,Any]]]:
+    """
+    校验并提取 state 中的 chunks 和 file_title
+    功能：确保后续流程有有效的输入数据，缺失时提供兜底策略
+    :param state: LangGraph 流程状态字典
+    :return: (chunks列表, file_title字符串)
+    """
+    # 从 state 中获取核心数据
+    chunks:list[dict[str,Any]] = state.get("chunks", [])
+    file_title = state.get("file_title")
+
+    # ===================== 校验 chunks =====================
+    # 如果 chunks 为空，无法继续业务，直接抛出异常终止流程
+    if not chunks:
+        logger.error("chunks没有内容,无法继续业务!")
+        raise ValueError("chunks没有内容,无法继续业务!")
+
+    # 返回校验后的数据
+    return chunks
+
 
 
 def resolve_input_file(state: ImportGraphState) -> ImportGraphState:
@@ -11,6 +39,18 @@ def resolve_input_file(state: ImportGraphState) -> ImportGraphState:
     """
     return state
 
+
+def batch_generate_vector(chunks):
+    for index in  range(0,len(chunks),5):
+        current_chunks = chunks[index:index+EMBEDDING_BATCH_SIZE]
+        content_list = [chunks.get("content") for chunks  in  current_chunks]
+
+        client:EmbeddingClient = llm_provider.embedding_model()
+
+        client.embed_documents(content_list)
+
+
+
 def generate_chunk_embeddings(state: ImportGraphState) -> ImportGraphState:
     """
     向量化服务：
@@ -18,4 +58,8 @@ def generate_chunk_embeddings(state: ImportGraphState) -> ImportGraphState:
     2. 生成 dense_vector / sparse_vector
     3. 将向量结果补充回 chunks
     """
+    chunks = validate_chunks_and_title(state)
+    
+    batch_generate_vector(chunks)
+    
     return state

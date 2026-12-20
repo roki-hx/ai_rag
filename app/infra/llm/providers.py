@@ -4,8 +4,7 @@
 from langchain_openai import ChatOpenAI
 
 from app.infra.config.providers import infra_config
-from app.shared.model import generate_embeddings, get_bge_m3_ef, get_llm_client, get_reranker_model
-
+from app.shared.model import  get_embedding_client, get_llm_client, get_reranker_model
 
 class LLMProvider:
     def chat(self, model: str | None = None, json_mode: bool = False) -> ChatOpenAI:
@@ -37,7 +36,7 @@ class LLMProvider:
         Returns:
             Any: BGE-M3 Embedding 模型实例。
         """
-        return get_bge_m3_ef()
+        return get_embedding_client()
 
     def reranker_model(self):
         """
@@ -46,18 +45,18 @@ class LLMProvider:
             Any: 可对问答对进行相关性打分的重排模型实例。
         """
         return get_reranker_model()
-
-    def embed_documents(self, texts: list[str]) -> dict:
-        """
-        为文本列表生成向量表示。
-
-        Args:
-            texts: 待向量化的文本列表。
-
-        Returns:
-            dict: 同时包含稠密向量与稀疏向量的结果字典。
-        """
-        return generate_embeddings(texts)
+    #
+    # def embed_documents(self, texts: list[str]) -> dict:
+    #     """
+    #     为文本列表生成向量表示。
+    #
+    #     Args:
+    #         texts: 待向量化的文本列表。
+    #
+    #     Returns:
+    #         dict: 同时包含稠密向量与稀疏向量的结果字典。
+    #     """
+    #     return generate_embeddings(texts)
 
 
 llm_provider = LLMProvider()

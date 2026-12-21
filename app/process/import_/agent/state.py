@@ -1,5 +1,5 @@
 from pickle import FALSE
-from typing import TypedDict
+from typing import TypedDict, Any
 import copy
 
 
@@ -28,7 +28,7 @@ class ImportGraphState(TypedDict):
     item_name: str
 
     # --- 数据库相关 ---
-    embeddings_content: list
+    embeddings_content: list[dict]
 
 
 graph_default_state: ImportGraphState = {

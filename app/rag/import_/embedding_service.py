@@ -3,10 +3,10 @@ from typing import Any
 from app.process.import_.agent.state import ImportGraphState
 from app.rag.import_.config import EMBEDDING_BATCH_SIZE
 from app.shared.model.embedding_utils import EmbeddingClient
-from app.shared.runtime.logger import logger
+from app.shared.runtime.logger import logger, step_log
 from app.infra.llm import llm_provider
 
-# @step_log("validate_chunks_and_title")
+@step_log("validate_chunks_and_title")
 def validate_chunks_and_title(state: ImportGraphState) -> list[dict[str,Any]]:
     """
     校验并提取 state 中的 chunks 和 file_title

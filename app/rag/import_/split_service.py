@@ -43,7 +43,7 @@ def split_content_by_title(md_content, file_title):
         # #xx ##xxxx ###xxxxx 标题累加  碰到第二个标题就合并
     #方案3：考虑代码块
         #设置一个是否代码块的状态 默认：False ->~~~ Ture -> ~~~False
-    #ToDo 方案4：考虑孤儿数据
+    #方案4：考虑孤儿数据
     chunks:list[dict[str,Any]] = []
     current_title:str | None = None
     current_title_lines:list[str] = []
@@ -205,7 +205,7 @@ def _split_long_section(section: dict[str, Any], max_length: int = CHUNK_MAX_SIZ
     """
     # 获取块的正文内容
     content = section.get("content", "") or ""
-
+    content_len = len(content)
     # 如果内容长度未超限，无需拆分，直接返回原块
     if len(content) <= max_length:
         return [section]
@@ -282,7 +282,7 @@ def _merge_short_sections(
         return []
 
     # 存储最终合并完成的块
-    merged_sections = []
+    merged_sections:list[dict[str, Any]] = []
     # 当前正在累积合并的块
     current_chunk = None
 
@@ -338,3 +338,27 @@ def _merge_short_sections(
 
     # 返回合并完成的规整块列表
     return merged_sections
+
+
+
+
+def test_refine_chunks_demo():
+    sections = [
+        {
+            "title": "## 功能说明",
+            "content": "## 功能说明\n\n" + "A" * 800 + "\n"+ "B"* 400,
+            "file_title": "demo",
+        },
+        {
+            "title": "## 参数说明",
+            "content": "## 参数说明\n\n参数1：xxx",
+            "file_title": "demo",
+        },
+    ]
+    result = refine_chunks(sections, max_len=700, min_len=600)
+    print(result)
+
+
+
+if __name__ == '__main__':
+    test_refine_chunks_demo()

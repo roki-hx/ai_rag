@@ -30,10 +30,12 @@ def resolve_input_file(state: ImportGraphState) -> ImportGraphState:
         state["is_md_read_enabled"] = True
         state["is_pdf_read_enabled"] = False
         state["local_file_path"] = local_file_path
+        state["md_path"] = local_file_path
     elif local_file_path.endswith(".pdf"):
         state["is_md_read_enabled"] = False
         state["is_pdf_read_enabled"] = True
         state["local_file_path"] = local_file_path
+        state["pdf_path"] = local_file_path
     else:
     # 不支持的文件类型，直接终止流程
         logger.warning(

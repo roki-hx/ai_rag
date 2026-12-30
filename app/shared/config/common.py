@@ -28,6 +28,12 @@ def env_str(name: str, default: str = "") -> str:
     return value if value is not None else default
 
 
+def env_int(name: str, default: int = 8) -> int:
+    """
+    """
+    value = os.getenv(name)
+    return int(value) if value is not None else default
+
 def env_bool(name: str, default: bool = False) -> bool:
     """
     读取布尔配置，兼容常见的真假值写法。

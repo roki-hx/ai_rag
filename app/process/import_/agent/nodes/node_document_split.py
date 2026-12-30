@@ -1,9 +1,7 @@
-import os
-
-from app.shared.runtime.logger import node_log, logger
+from app.shared.runtime.logger import node_log
 from app.shared.utils.task_utils import add_done_task, add_running_task
 from app.process.import_.agent.state import ImportGraphState
-from app.rag.import_.split_service import split_document
+from app.rag.import_.split_service import split_document, refine_chunks
 
 
 @node_log("node_document_split")
@@ -17,15 +15,14 @@ def node_document_split(state: ImportGraphState) -> ImportGraphState:
     add_done_task(state["task_id"], "node_document_split")
     return state
 
-
 if __name__ == '__main__':
     from app.shared.utils.path_util import PROJECT_ROOT
     from app.process.import_.agent.nodes.node_md_img import node_md_img
-
-
+    from app.shared.runtime.logger import logger
+    import os
     logger.info(f"本地测试 - 项目根目录：{PROJECT_ROOT}")
 
-    test_md_name = os.path.join(r"output\H3C LA2608室内无线网关 用户手册-6W100-整本手册", "H3C LA2608室内无线网关 用户手册-6W100-整本手册.md")
+    test_md_name = os.path.join(r"output","发票02001635", "发票02001635.md")
     test_md_path = os.path.join(PROJECT_ROOT, test_md_name)
 
     if not os.path.exists(test_md_path):
@@ -36,7 +33,7 @@ if __name__ == '__main__':
             "md_path": test_md_path,
             "task_id": "test_task_123456",
             "md_content": "",
-            "file_title": "hak180产品安全手册",
+            "file_title": "发票02001635",
             "local_dir": os.path.join(PROJECT_ROOT, "output"),
         }
         result_state = node_md_img(test_state)

@@ -1,6 +1,20 @@
-from fastapi  import FastAPI
+from pathlib import Path
+from fastapi import FastAPI, UploadFile
+from pydantic import BaseModel
 
 app = FastAPI()
+
+
+
+class User(BaseModel):
+    name:str
+    age:int
+
+@app.post("/user/add")
+def user_add(user:User):
+    print(f"接收到的JSON参数：{user}")
+    return user
+
 
 @app.get("/user/search")
 def search(name:str):
@@ -26,6 +40,15 @@ def show(id:str,name:str):
         "pwd":name
     }
 
+
+@app.post("/file/upload")
+async def upload(file:UploadFile):
+
+    local_file_path:Path = Path().parent / file.filename
+    content = await file.read()
+    local_file_path.write_bytes(content)
+
+    return  None
 
 
 if __name__ == '__main__':
